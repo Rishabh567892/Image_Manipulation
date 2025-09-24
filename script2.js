@@ -67,15 +67,12 @@ class CanvasAnimation {
     });
   }
 
-  // renderImagePixel(fromX, fromY, toX, toY) {
   renderImagePixel(x, y) {
 
-    let initRandom = 3;
+    let initRandom = 2;
     const random = () => initRandom - Math.floor(Math.random() * initRandom * 2)
 
     let colorData = this.ctx.getImageData(
-      // Math.floor(fromX) + random(),
-      // Math.floor(fromY) + random(),
       Math.floor(x) + random(),
       Math.floor(y) + random(),
       1,
@@ -129,13 +126,11 @@ class CanvasAnimation {
 
   hideObject() {
 
-    setTimeout(() => {
+    setInterval(() => {
       this.renderObjects = this.renderObjects.filter((_, i) => i > 100);
 
-      this.hideObject()
-
       this.renderObjects.length && this.render()
-    }, 0.1);
+    }, 0.5);
 
   }
 
